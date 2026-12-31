@@ -188,6 +188,15 @@ function renderToday(){
   <div><b>Easy</b>6:05 to 6:15 /km</div><div><b>Marathon pace</b>5:50 /km</div>
   <div><b>Tempo</b>5:10 to 5:25 /km</div><div><b>1km reps</b>5:00 /km</div></div>
   <div class="why">Easy means easy. Your 5:30 run was quicker than easy pace.</div></div>`;
+ h+=`<div class="card"><h3>How to run each type</h3>
+  <p><b>Easy / conversational</b><br>6:05 to 6:15/km, never faster than 6:05. You can speak full sentences. Effort 3 to 4 out of 10. If in doubt, slow down.</p>
+  <p><b>Long run</b><br>Same easy pace, even when you feel great. Walk through drink stops if you need to. When the plan says "goal-pace finish", the last block is 5:50/km.</p>
+  <p><b>Marathon pace (5:50)</b><br>Controlled and almost easy. Effort 6 out of 10. You could talk in short sentences.</p>
+  <p><b>Tempo (5:10 to 5:25)</b><br>Comfortably hard. Only a few words at a time. Effort 7 out of 10. Start at the slow end and hold it, don't fade.</p>
+  <p><b>Intervals</b><br>1km reps at 5:00, 800s at 4:50 to 5:00, 400s at 4:40 to 4:45. Hard but even: the last rep should match the first. Effort 8 out of 10, never a sprint. Walk the rest, don't stop dead.</p>
+  <p><b>Rolling 300s</b><br>300m fast at 5:00, then 300m relaxed at 5:45, no stopping. The relaxed part is a recovery, not a walk.</p>
+  <p><b>Strides</b><br>20 seconds quick and relaxed, tall and smooth, not an all-out sprint. Walk back to recover.</p>
+  <p><b>Walking rest</b><br>Keep moving. Walk, shake out your arms, breathe, then go.</p></div>`;
  $("v-today").innerHTML=h;
 }
 function renderPlan(){
