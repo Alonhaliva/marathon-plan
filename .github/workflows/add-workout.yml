@@ -17,10 +17,11 @@ jobs:
           W_DATE: ${{ github.event.client_payload.date }}
           W_KM: ${{ github.event.client_payload.km }}
           W_SEC: ${{ github.event.client_payload.sec }}
+          W_MIN: ${{ github.event.client_payload.min }}
         run: |
           node -e '
           const fs=require("fs");
-          const date=process.env.W_DATE||"", km=parseFloat(process.env.W_KM), sec=Math.round(parseFloat(process.env.W_SEC));
+          const date=process.env.W_DATE||"", km=parseFloat(process.env.W_KM), sec=Math.round(parseFloat(process.env.W_SEC)||parseFloat(process.env.W_MIN)*60);
           if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!(km>1&&km<100)||!(sec>300&&sec<36000)){console.error("bad payload");process.exit(1)}
           let a=[];try{a=JSON.parse(fs.readFileSync("activities.json","utf8"))}catch(e){}
           const id="w"+date+"-"+Math.round(km*100);
