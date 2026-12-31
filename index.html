@@ -36,6 +36,7 @@ h3{margin:0;font-size:16px}
 ol{padding-left:20px;margin:8px 0;font-size:15px}ol li{margin:3px 0}
 .why{color:var(--mute);font-size:14px;margin-top:6px}
 .btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;background:var(--acc);color:#fff;margin-top:10px;cursor:pointer}
+a.btn{text-align:center;text-decoration:none}
 .btn.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
@@ -142,7 +143,7 @@ const LIGHT=[5,8,9,10];
 
 /* ---------- state ---------- */
 const KEY="marathon_app_v1";
-let S={log:{},bonus:{},seeded:false};
+let S={log:{},bonus:{},skip:{},seeded:false};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 if(!S.seeded){S.log["1T"]={km:7,sec:2310,note:"First run back. 7km at 5:30."};S.seeded=true}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -201,7 +202,9 @@ function renderToday(){
 }
 function renderPlan(){
  const cw=weekOf(Math.max(todayUTC(),BASE));
- let h="";
+ let h=`<div class="card"><h3>Add to your calendar</h3><div class="why" style="margin:4px 0 0">Every run lands in your iPhone calendar with the steps and a reminder 90 minutes before (5:30pm).</div>
+  <a class="btn" href="webcal://alonhaliva.github.io/marathon-plan/marathon-plan.ics">Subscribe (updates itself)</a>
+  <a class="btn sec" href="marathon-plan.ics">Download once</a></div>`;
  for(let w=1;w<=10;w++){
   const ws=sessions.filter(s=>s.week===w),km=ws.reduce((a,b)=>a+b.km,0);
   h+=`<details class="wk" ${w===cw?"open":""}><summary><span>Week ${w}${w===10?" · Race week":w>=8?" · Taper":""}${LIGHT.includes(w)&&w<8?" · Lighter":""}<br><small>${dstr(ws[0].date)}</small></span><small>${km.toFixed(0)} km</small></summary>
@@ -259,8 +262,8 @@ function openLog(id){
   <button class="btn sec" id="fCancel">Cancel</button>`;
  const upd=()=>{const k=parseFloat($("fKm").value),t=parseTime($("fTime").value);$("fPace").textContent=k&&t?fmtPace(t,k):""};
  $("fKm").oninput=upd;$("fTime").oninput=upd;upd();
- $("fSave").onclick=()=>{S.log[id]={km:parseFloat($("fKm").value)||s.km,sec:parseTime($("fTime").value),note:$("fNote").value};save();close();render()};
- if($("fDel"))$("fDel").onclick=()=>{delete S.log[id];save();close();render()};
+ $("fSave").onclick=()=>{delete S.skip[id];S.log[id]={km:parseFloat($("fKm").value)||s.km,sec:parseTime($("fTime").value),note:$("fNote").value};save();close();render()};
+ if($("fDel"))$("fDel").onclick=()=>{delete S.log[id];S.skip[id]=true;save();close();render()};
  $("fCancel").onclick=close;
  $("sheet").classList.add("on");
 }
@@ -270,7 +273,7 @@ $("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")close()});
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
  const c=e.target.closest("[data-chk]");
- if(c){const id=c.dataset.chk;if(S.log[id]){delete S.log[id]}else{S.log[id]={km:sessions.find(s=>s.id===id).km,sec:0,note:""}}save();render();e.stopPropagation();return}
+ if(c){const id=c.dataset.chk;if(S.log[id]){delete S.log[id];S.skip[id]=true}else{S.log[id]={km:sessions.find(s=>s.id===id).km,sec:0,note:""};delete S.skip[id]}save();render();e.stopPropagation();return}
  const b=e.target.closest("[data-bchk]");
  if(b){const w=b.dataset.bchk;S.bonus[w]=!S.bonus[w];save();render();return}
  const lg=e.target.closest("[data-log]");
@@ -280,6 +283,17 @@ document.addEventListener("click",e=>{
  const nv=e.target.closest("nav button");
  if(nv){document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===nv));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+nv.dataset.v));window.scrollTo(0,0)}
 });
+function applyActs(acts){
+ let changed=false;const used=new Set(Object.values(S.log).map(l=>l.aid).filter(Boolean));
+ acts.slice().sort((a,b)=>a.date<b.date?-1:1).forEach(a=>{
+  if(used.has(a.id))return;
+  const ad=Date.parse(a.date+"T00:00:00Z");
+  const c=sessions.filter(s=>!S.log[s.id]&&!S.skip[s.id]&&a.km>=s.km*0.5&&ad-s.date>=-DAY&&ad-s.date<=2*DAY).sort((x,y)=>Math.abs(ad-x.date)-Math.abs(ad-y.date))[0];
+  if(c){S.log[c.id]={km:a.km,sec:a.sec,note:"From Strava",aid:a.id};used.add(a.id);changed=true}
+ });
+ if(changed){save();render()}
+}
+fetch("activities.json?"+Date.now()).then(r=>r.ok?r.json():[]).then(applyActs).catch(()=>{});
 save();render();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
