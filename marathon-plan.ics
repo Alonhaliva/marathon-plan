@@ -1,0 +1,301 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Marathon Plan//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Marathon Plan
+X-PUBLISHED-TTL:PT12H
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+BEGIN:VEVENT
+UID:1F@alonhaliva.github.io
+DTSTAMP:20261231T052245Z
+DTSTART:20270101T173000
+DTEND:20270101T184800
+SUMMARY:Long run: 12km Easy Long Run (12km)
+DESCRIPTION:1. 12km easy (6:05 to 6:15/km)\n\nSlow and relaxed. Check Run
+ na for this week's exact long run and use that if it differs.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Run in 90 minutes
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2T@alonhaliva.github.io
+DTSTAMP:20261231T052245Z
+DTSTART:20270105T173000
+DTEND:20270105T180900
+SUMMARY:Run: Intervals 6km (6km)
+DESCRIPTION:1. Warm-up: 1.5km easy (no faster than 6:05)\n2. Repeat x4: 3
+ 00m at 5:00/km\, then 300m at 5:45/km\, no stopping\n3. Cool down: 2km e
+ asy\n\nShort fast bursts. Matches the 6km interval session in your Runna
+  plan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Run in 90 minutes
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2F@alonhaliva.github.io
+DTSTAMP:20261231T052245Z
+DTSTART:20270108T173000
+DTEND:20270108T190800
+SUMMARY:Long run: 15km Easy Long Run (15km)
+DESCRIPTION:1. 15km easy (6:05 to 6:15/km)\n2. Take water\n\nMatches the 
+ 15km long run in your Runna plan.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Run in 90 minutes
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:3T@alonhaliva.github.io
+DTSTAMP:20261231T052245Z
+DTSTART:20270112T173000
+DTEND:20270112T181200
+SUMMARY:Run: Easy Run 6.5km (6.5km)
+DESCRIPTION:1. 6.5km easy at 6:05 to 6:15/km\n\nEasy. Runna also has a 6.
+ 5km easy run this week.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Run in 90 minutes
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:3F@alonhaliva.github.io
+DTSTAMP:20261231T052245Z
+DTSTART:20270115T173000
+DTEND:20270115T192700
+SUMMARY:Long run: 18km Easy Long Run (18km)
+DESCRIPTION:1. 18km easy (6:05 to 6:15/km)\n2. Try a gel at around 10km t
+ o practice\n\nMatches the 18km long run in your Runna plan. Practice fue
+ ling now\, not on race day.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Run in 90 minutes
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:4T@alonhaliva.github.io
+DTSTAMP:20261231T052245Z
+DTSTART:20270119T173000
+DTEND:20270119T181600
+SUMMARY:Run: Tempo 7km (7km)
+DESCRIPTION:1. Warm-up: 2km easy (no faster than 6:05)\n2. 3km at 5:10/km
+  (5:00 to 5:20)\n3. Cool down: 2km easy\n\nOne steady\, sustainable hard
+  block. Runna lists this week as Tempo 7km.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Run in 90 minutes
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:4F@alonhaliva.github.io
+DTSTAMP:20261231T052245Z
+DTSTART:20270122T173000
+DTEND:20270122T194700
+SUMMARY:Long run: 21.1km Long Run (half marathon distance) (21.1km)
+DESCRIPTION:1. 21.1km easy (6:05 to 6:15/km)\n2. Gel every 40 minutes\n\n
+ Matches Runna's 21.1km. Keep it slow\, this is a big jump.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Run in 90 minutes
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:5T@alonhaliva.github.io
+DTSTAMP:20261231T052245Z
+DTSTART:20270126T173000
+DTEND:20270126T180900
+SUMMARY:Run: Easy Run 6km (6km)
+DESCRIPTION:1. 6km easy at 6:05 to 6:15/km\n\nLighter week. Truly easy\, 
+ no watch-checking.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Run in 90 minutes
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:5F@alonhaliva.github.io
+DTSTAMP:20261231T052245Z
+DTSTART:20270129T173000
+DTEND:20270129T191400
+SUMMARY:Long run: 16km Easy Long Run (lighter week) (16km)
+DESCRIPTION:1. 16km easy (6:05 to 6:15/km)\n\nStep-back week. Your legs a
+ bsorb the training.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Run in 90 minutes
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6T@alonhaliva.github.io
+DTSTAMP:20261231T052245Z
+DTSTART:20270202T173000
+DTEND:20270202T182900
+SUMMARY:Run: 1km Repeats (9km)
+DESCRIPTION:1. Warm-up: 2km easy (no faster than 6:05)\, 90s walk\n2. Rep
+ eat x5: 1km at 5:00/km (4:50 to 5:10)\, 90s walk\n3. Cool down: 2km easy
+ \n\nCore marathon fitness. Keep every split even.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Run in 90 minutes
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6F@alonhaliva.github.io
+DTSTAMP:20261231T052245Z
+DTSTART:20270205T173000
+DTEND:20270205T200600
+SUMMARY:Long run: 24km Long Run with Goal-Pace Finish (24km)
+DESCRIPTION:1. 20km easy (6:05 to 6:15/km)\n2. 4km at 5:50/km\n3. Gel eve
+ ry 40 minutes\n\nA first taste of marathon pace on tired legs.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Run in 90 minutes
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:7T@alonhaliva.github.io
+DTSTAMP:20261231T052245Z
+DTSTART:20270209T173000
+DTEND:20270209T180600
+SUMMARY:Run: Tempo 2-1 (5.5km)
+DESCRIPTION:1. Warm-up: 1.5km easy (no faster than 6:05)\n2. 2km at 5:25/
+ km\, then 120s walk\n3. 1km at 5:15/km\, then 90s walk\n4. Cool down: 1k
+ m easy\n\nLearn to hold a comfortably hard effort.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Run in 90 minutes
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:7F@alonhaliva.github.io
+DTSTAMP:20261231T052245Z
+DTSTART:20270212T173000
+DTEND:20270212T203200
+SUMMARY:Long run: 28km Peak Long Run (28km)
+DESCRIPTION:1. 28km easy (6:05 to 6:15/km)\n2. Gel every 40 minutes\, wat
+ er at every chance\n3. Same shoes\, kit and breakfast as race day\n\nYou
+ r peak and your confidence run. The pace decision for race day comes fro
+ m how this feels.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Run in 90 minutes
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:8T@alonhaliva.github.io
+DTSTAMP:20261231T052245Z
+DTSTART:20270216T173000
+DTEND:20270216T180900
+SUMMARY:Run: Tempo 2-1-1 (6km)
+DESCRIPTION:1. Warm-up: 1km easy (no faster than 6:15)\n2. 2km at 5:25/km
+ \, then 120s walk\n3. 1km at 5:15/km\, then 90s walk\n4. 1km at 5:15/km\
+ , then 90s walk\n5. Cool down: 1km easy\n\nTempo in chunks so you can hi
+ t the pace cleanly.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Run in 90 minutes
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:8F@alonhaliva.github.io
+DTSTAMP:20261231T052245Z
+DTSTART:20270219T173000
+DTEND:20270219T194000
+SUMMARY:Long run: 20km Easy Long Run (taper) (20km)
+DESCRIPTION:1. 20km easy (6:05 to 6:15/km)\n\nTaper starts. Absorb the pe
+ ak.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Run in 90 minutes
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:9T@alonhaliva.github.io
+DTSTAMP:20261231T052245Z
+DTSTART:20270223T173000
+DTEND:20270223T181900
+SUMMARY:Run: Race Pace Mile Reps (7.6km)
+DESCRIPTION:1. Warm-up: 1km easy (no faster than 6:05)\n2. 1.6km at 5:50/
+ km\n3. 400m very easy\n4. 1.6km at 5:50/km\n5. 400m very easy\n6. 1.6km 
+ at 5:50/km\n7. Cool down: 1km easy\n\nLast practice at goal pace. Should
+  feel controlled.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Run in 90 minutes
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:9F@alonhaliva.github.io
+DTSTAMP:20261231T052245Z
+DTSTART:20270226T173000
+DTEND:20270226T190100
+SUMMARY:Long run: 14km Taper Long Run (14km)
+DESCRIPTION:1. 4km easy\n2. 6km at 5:50/km\n3. 4km easy\n\nSharpen up. La
+ st real effort before the race.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Run in 90 minutes
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:10T@alonhaliva.github.io
+DTSTAMP:20261231T052245Z
+DTSTART:20270302T173000
+DTEND:20270302T175600
+SUMMARY:Run: Easy Run + Strides (4km)
+DESCRIPTION:1. 4km easy at 6:05 to 6:15/km\n2. Finish with 4 x 20s relaxe
+ d strides\, walk back between each\n\nStay loose. Nothing hard this week
+ .
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Run in 90 minutes
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:10F@alonhaliva.github.io
+DTSTAMP:20261231T052245Z
+DTSTART:20270305T173000
+DTEND:20270305T175500
+SUMMARY:Long run: Race week: 3km shakeout (3km)
+DESCRIPTION:1. 3km very easy\n2. Rest Saturday and Sunday\, race Monday\n
+ \nShort and easy. Lay out your kit tonight.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Run in 90 minutes
+TRIGGER:-PT90M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:race@alonhaliva.github.io
+DTSTAMP:20261231T052245Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:MARATHON 42.2km
+DESCRIPTION:Start easy\, settle in. Goal pace decided after the 28km run.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Marathon tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
