@@ -1,0 +1,34 @@
+name: Add workout
+on:
+  repository_dispatch:
+    types: [workout]
+permissions:
+  contents: write
+concurrency:
+  group: add-workout
+  cancel-in-progress: false
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Append workout to activities.json
+        env:
+          W_DATE: ${{ github.event.client_payload.date }}
+          W_KM: ${{ github.event.client_payload.km }}
+          W_SEC: ${{ github.event.client_payload.sec }}
+        run: |
+          node -e '
+          const fs=require("fs");
+          const date=process.env.W_DATE||"", km=parseFloat(process.env.W_KM), sec=Math.round(parseFloat(process.env.W_SEC));
+          if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!(km>1&&km<100)||!(sec>300&&sec<36000)){console.error("bad payload");process.exit(1)}
+          let a=[];try{a=JSON.parse(fs.readFileSync("activities.json","utf8"))}catch(e){}
+          const id="w"+date+"-"+Math.round(km*100);
+          if(!a.some(x=>x.id===id)){a.push({id,date,km:Math.round(km*100)/100,sec});a.sort((x,y)=>x.date<y.date?-1:1)}
+          fs.writeFileSync("activities.json",JSON.stringify(a,null,1)+"\n");'
+      - name: Commit
+        run: |
+          git config user.name "workout-bot"
+          git config user.email "workout-bot@users.noreply.github.com"
+          git add activities.json
+          git diff --cached --quiet || (git commit -m "Add workout" && git push)
