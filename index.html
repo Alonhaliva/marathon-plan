@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marathon · Mar 8</title>
+<meta name="theme-color" content="#fc4c02">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Marathon">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#f4f4f6;--card:#fff;--ink:#16161a;--mute:#74747f;--line:#e6e6ea;--acc:#fc4c02;--acc2:#fff0ea;--ok:#1f9d55;--purple:#6a3fb5;--purple2:#efe8fa;--sab:env(safe-area-inset-bottom,0px);--sat:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0e11;--card:#1a1a1f;--ink:#f2f2f5;--mute:#9a9aa6;--line:#2a2a31;--acc2:#2c1a12;--purple2:#241a38}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(84px + var(--sab))}
+.top{background:var(--acc);color:#fff;padding:calc(14px + var(--sat)) 18px 18px}
+.top h1{margin:0;font-size:15px;font-weight:600;opacity:.9;letter-spacing:.3px}
+.big{font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1.05;margin-top:4px}
+.big small{font-size:16px;font-weight:600;opacity:.9;letter-spacing:0}
+.topsub{opacity:.9;font-size:14px;margin-top:2px}
+.pbar{height:8px;background:rgba(255,255,255,.3);border-radius:99px;margin-top:12px;overflow:hidden}
+.pbar i{display:block;height:100%;background:#fff;border-radius:99px}
+main{padding:14px 14px 0;max-width:640px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:3px 9px;border-radius:99px}
+.tag.tue{background:var(--acc2);color:var(--acc)}.tag.fri{background:var(--purple2);color:var(--purple)}.tag.race{background:#fde8e8;color:#c0392b}.tag.bonus{background:#e6f3ea;color:var(--ok)}
+.date{color:var(--mute);font-size:13px;margin-left:6px}
+h2{margin:8px 0 2px;font-size:21px;letter-spacing:-.3px}
+h3{margin:0;font-size:16px}
+.meta{color:var(--mute);font-size:14px}
+ol{padding-left:20px;margin:8px 0;font-size:15px}ol li{margin:3px 0}
+.why{color:var(--mute);font-size:14px;margin-top:6px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;background:var(--acc);color:#fff;margin-top:10px;cursor:pointer}
+.btn.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:26px;letter-spacing:-.5px}.stat span{color:var(--mute);font-size:13px}
+.wk{margin-bottom:10px}
+.wk summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-weight:700}
+.wk summary::-webkit-details-marker{display:none}
+.wk summary small{font-weight:500;color:var(--mute)}
+.wk[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.wkbody{border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;background:var(--card);padding:4px 14px 10px}
+.run{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:flex-start}
+.run:first-child{border-top:0}
+.chk{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:none;display:grid;place-items:center;color:#fff;font-size:16px;padding:0;cursor:pointer}
+.chk.on{background:var(--ok);border-color:var(--ok)}
+.run .b{flex:1;min-width:0}
+.run .t{font-weight:700}
+.run.done .t{color:var(--mute)}
+.res{color:var(--ok);font-weight:600;font-size:13px}
+.cur{outline:2px solid var(--acc);outline-offset:-2px}
+.paces{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;margin-top:8px}
+.paces div{background:var(--bg);border-radius:10px;padding:8px 10px}.paces b{display:block;font-size:15px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:130px;margin-top:10px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:10px;color:var(--mute);gap:3px}
+.bars i{display:block;width:100%;border-radius:5px 5px 0 0;background:var(--line);position:relative;min-height:2px}
+.bars i u{position:absolute;left:0;right:0;bottom:0;background:var(--acc);border-radius:5px 5px 0 0;text-decoration:none}
+.bars.long i u{background:var(--purple)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:var(--sab);z-index:5}
+nav button{flex:1;background:none;border:0;padding:10px 0 8px;font:inherit;font-size:11px;font-weight:600;color:var(--mute);cursor:pointer}
+nav button b{display:block;font-size:20px;margin-bottom:1px}
+nav button.on{color:var(--acc)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:10}
+.sheet.on{display:flex}
+.sheet .in{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + var(--sab))}
+.sheet label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+.sheet input{width:100%;font:inherit;font-size:17px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.pacebox{font-size:20px;font-weight:800;margin-top:10px;color:var(--acc)}
+.warn{background:#fff8e1;color:#6b5200;border:1px solid #f1dd9a;border-radius:14px;padding:12px;font-size:14px;margin-bottom:12px}
+@media(prefers-color-scheme:dark){.warn{background:#2a2410;color:#f3dd8a;border-color:#4a4018}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>MARATHON · MONDAY 8 MARCH 2027</h1>
+  <div class="big"><span id="days">-</span> <small>days to go</small></div>
+  <div class="topsub" id="topsub"></div>
+  <div class="pbar"><i id="topbar" style="width:0"></i></div>
+</div>
+
+<main>
+  <section class="view on" id="v-today"></section>
+  <section class="view" id="v-plan"></section>
+  <section class="view" id="v-prog"></section>
+</main>
+
+<nav>
+  <button data-v="today" class="on"><b>🏃</b>Today</button>
+  <button data-v="plan"><b>📅</b>Plan</button>
+  <button data-v="prog"><b>📈</b>Progress</button>
+</nav>
+
+<div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
+
+<script>
+/* ---------- plan data ---------- */
+const T={
+ tempo21:{n:"Tempo 2-1",km:5.5,w:["Warm-up: 1.5km easy (no faster than 6:05)","2km at 5:25/km, then 120s walk","1km at 5:15/km, then 90s walk","Cool down: 1km easy"],why:"Learn to hold a comfortably hard effort."},
+ rolling:{n:"Rolling 300s",km:6.6,w:["Warm-up: 2km easy (no faster than 6:05)","Repeat x5: 300m at 5:00/km, then 300m at 5:45/km, no stopping","90s walk","Cool down: 1.6km easy"],why:"Short fast bursts with active recovery. Speed without a big hit."},
+ r1k:{n:"1km Repeats",km:9,w:["Warm-up: 2km easy (no faster than 6:05), 90s walk","Repeat x5: 1km at 5:00/km (4:50 to 5:10), 90s walk","Cool down: 2km easy"],why:"Core marathon fitness. Keep every split even."},
+ tempo3:{n:"Tempo 3km",km:7.5,w:["Warm-up: 2km easy (no faster than 6:05)","3km at 5:10/km (5:00 to 5:20)","Cool down: 2.5km easy"],why:"One steady, sustainable hard block."},
+ tempo211:{n:"Tempo 2-1-1",km:6,w:["Warm-up: 1km easy (no faster than 6:15)","2km at 5:25/km, then 120s walk","1km at 5:15/km, then 90s walk","1km at 5:15/km, then 90s walk","Cool down: 1km easy"],why:"Tempo in chunks so you can hit the pace cleanly."},
+ mile:{n:"Race Pace Mile Reps",km:7.6,w:["Warm-up: 1km easy (no faster than 6:05)","1.6km at 5:50/km","400m very easy","1.6km at 5:50/km","400m very easy","1.6km at 5:50/km","Cool down: 1km easy"],why:"Last practice at goal pace. Should feel controlled."},
+ easy6:{n:"Easy Run 6km",km:6,w:["6km easy at 6:05 to 6:15/km"],why:"Lighter week. Truly easy, no watch-checking."},
+ shake:{n:"Easy Run + Strides",km:4,w:["4km easy at 6:05 to 6:15/km","Finish with 4 x 20s relaxed strides, walk back between each"],why:"Stay loose. Nothing hard this week."}
+};
+const E="6:05 to 6:15";
+const F=[
+ {n:"12km Easy Long Run",km:12,w:["12km easy ("+E+"/km)"],why:"Slow and relaxed. Long runs should feel too easy."},
+ {n:"14km Easy Long Run",km:14,w:["14km easy ("+E+"/km)","Take water"],why:"Just time on your feet."},
+ {n:"16km Easy Long Run",km:16,w:["16km easy ("+E+"/km)","Try a gel at around 10km to practice"],why:"Practice fueling now, not on race day."},
+ {n:"13km Easy Long Run (lighter week)",km:13,w:["13km easy ("+E+"/km)"],why:"Step-back week. Your legs absorb the training."},
+ {n:"19km Easy Long Run",km:19,w:["19km easy ("+E+"/km)","Gel every 40 minutes"],why:"Longest run in months. Keep it slow."},
+ {n:"22km Long Run with Goal-Pace Finish",km:22,w:["18km easy ("+E+"/km)","4km at 5:50/km","Gel every 40 minutes"],why:"A first taste of marathon pace on tired legs."},
+ {n:"26km Peak Long Run",km:26,w:["26km easy ("+E+"/km)","Gel every 40 minutes, water at every chance","Same shoes, kit and breakfast as race day"],why:"Your peak and your confidence run. The pace decision for race day comes from how this feels."},
+ {n:"20km Easy Long Run (taper)",km:20,w:["20km easy ("+E+"/km)"],why:"Taper starts. Absorb the peak."},
+ {n:"14km Taper Long Run",km:14,w:["4km easy","6km at 5:50/km","4km easy"],why:"Sharpen up. Last real effort before the race."},
+ {n:"Race week: 3km shakeout",km:3,w:["3km very easy","Rest Saturday and Sunday, race Monday"],why:"Short and easy. Lay out your kit tonight."}
+];
+const TUE=["done","tempo21","rolling","easy6","r1k","tempo3","tempo21","tempo211","mile","shake"];
+const BASE=Date.UTC(2026,11,29); // Tue 29 Dec 2026 = week 1
+const RACE=Date.UTC(2027,2,8);
+const DAY=864e5;
+const sessions=[];
+for(let w=0;w<10;w++){
+ const k=TUE[w];
+ const t=k==="done"?{n:"Easy-ish Run 7km",km:7,w:["7km run (your first one, done!)"],why:"Faster than easy pace, which is fine for a first run back. From now on keep easy runs at 6:05+."}:T[k];
+ sessions.push({id:(w+1)+"T",week:w+1,type:"tue",date:BASE+w*7*DAY,name:t.n,km:t.km,steps:t.w,why:t.why});
+ const f=F[w];
+ sessions.push({id:(w+1)+"F",week:w+1,type:"fri",date:BASE+(w*7+3)*DAY,name:f.n,km:f.km,steps:f.w,why:f.why});
+}
+const LIGHT=[4,8,9,10];
+
+/* ---------- state ---------- */
+const KEY="marathon_app_v1";
+let S={log:{},bonus:{},seeded:false};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+if(!S.seeded){S.log["1T"]={km:7,sec:2310,note:"First run back. 7km at 5:30."};S.seeded=true}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const dstr=ms=>new Date(ms).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+const todayUTC=()=>{const n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())};
+const fmtPace=(sec,km)=>{if(!sec||!km)return"";const p=sec/km,m=Math.floor(p/60),s=Math.round(p%60);return (s===60?m+1+":00":m+":"+String(s).padStart(2,"0"))+"/km"};
+const fmtTime=sec=>{const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0")};
+const parseTime=str=>{if(!str)return 0;const p=str.trim().split(":").map(Number);if(p.some(isNaN))return 0;if(p.length===3)return p[0]*3600+p[1]*60+p[2];if(p.length===2)return p[0]*60+p[1];return p[0]*60};
+const doneKm=s=>S.log[s.id]?(S.log[s.id].km||s.km):0;
+const nextUp=()=>sessions.find(s=>!S.log[s.id]);
+const weekOf=ms=>Math.min(10,Math.max(1,Math.floor((ms-BASE)/(7*DAY))+1));
+
+/* ---------- views ---------- */
+function runRow(s){
+ const l=S.log[s.id],cur=nextUp()&&nextUp().id===s.id;
+ return `<div class="run ${l?"done":""}" data-open="${s.id}">
+  <button class="chk ${l?"on":""}" data-chk="${s.id}" aria-label="Toggle done">${l?"✓":""}</button>
+  <div class="b"><span class="tag ${s.type}">${s.type==="tue"?"Tue":"Fri"}</span><span class="date">${dstr(s.date)}</span>
+  <div class="t">${s.name}</div>
+  <div class="meta">${l&&l.sec?`<span class="res">${l.km} km · ${fmtTime(l.sec)} · ${fmtPace(l.sec,l.km)}</span>`:l?`<span class="res">${l.km} km done</span>`:s.km+" km planned"}${cur?" · next up":""}</div></div></div>`;
+}
+function renderToday(){
+ const n=nextUp(),now=todayUTC();
+ let h="";
+ if(!n){h=`<div class="card"><span class="tag race">Done</span><h2>Plan complete</h2><div class="why">Go get the marathon on Monday.</div></div>`}
+ else{
+  const late=n.date<now,isToday=n.date===now,days=Math.round((n.date-now)/DAY);
+  const when=isToday?"TODAY":late?"OVERDUE · "+dstr(n.date):days===1?"TOMORROW":"in "+days+" days · "+dstr(n.date);
+  h=`<div class="card"><span class="tag ${n.type}">${when}</span><span class="date">Week ${n.week}</span>
+   <h2>${n.name}</h2><div class="meta">${n.km} km total</div>
+   <ol>${n.steps.map(x=>`<li>${x}</li>`).join("")}</ol><div class="why">${n.why}</div>
+   <button class="btn" data-log="${n.id}">Log this run</button></div>`;
+ }
+ const w=weekOf(Math.max(now,BASE)),ws=sessions.filter(s=>s.week===w);
+ h+=`<div class="card"><h3>This week · Week ${w}${LIGHT.includes(w)?" (lighter)":""}</h3>${ws.map(runRow).join("")}
+  <div class="run" data-bonus="${w}"><button class="chk ${S.bonus[w]?"on":""}" data-bchk="${w}">${S.bonus[w]?"✓":""}</button>
+  <div class="b"><span class="tag bonus">Bonus</span><div class="t">Optional easy 5km (Sun or Wed)</div><div class="meta">Not required. Very helpful.</div></div></div></div>`;
+ h+=`<div class="warn"><b>Heads up:</b> a 10-week build from a 10km base with two runs a week is aggressive. Add the optional easy runs if you can. Sharp or lasting pain: stop and rest, that is not worth a marathon.</div>`;
+ h+=`<div class="card"><h3>Your paces</h3><div class="paces">
+  <div><b>Easy</b>6:05 to 6:15 /km</div><div><b>Marathon pace</b>5:50 /km</div>
+  <div><b>Tempo</b>5:10 to 5:25 /km</div><div><b>1km reps</b>5:00 /km</div></div>
+  <div class="why">Easy means easy. Your 5:30 run was quicker than easy pace.</div></div>`;
+ $("v-today").innerHTML=h;
+}
+function renderPlan(){
+ const cw=weekOf(Math.max(todayUTC(),BASE));
+ let h="";
+ for(let w=1;w<=10;w++){
+  const ws=sessions.filter(s=>s.week===w),km=ws.reduce((a,b)=>a+b.km,0);
+  h+=`<details class="wk" ${w===cw?"open":""}><summary><span>Week ${w}${w===10?" · Race week":w>=8?" · Taper":""}${LIGHT.includes(w)&&w<8?" · Lighter":""}<br><small>${dstr(ws[0].date)}</small></span><small>${km.toFixed(0)} km</small></summary>
+  <div class="wkbody">${ws.map(runRow).join("")}
+  ${w===10?`<div class="run"><div class="chk" style="border-color:#c0392b"></div><div class="b"><span class="tag race">Race</span><span class="date">${dstr(RACE)}</span><div class="t">MARATHON 42.2 km</div><div class="meta">Start easy, then settle in. Goal pace is decided after your 26km run.</div></div></div>`:""}
+  </div></details>`;
+ }
+ $("v-plan").innerHTML=h;
+}
+function renderProg(){
+ const done=sessions.filter(s=>S.log[s.id]);
+ const bonusKm=Object.keys(S.bonus).filter(k=>S.bonus[k]).length*5;
+ const km=done.reduce((a,s)=>a+doneKm(s),0)+bonusKm;
+ const timed=done.filter(s=>S.log[s.id].sec);
+ const tk=timed.reduce((a,s)=>a+S.log[s.id].km,0),ts=timed.reduce((a,s)=>a+S.log[s.id].sec,0);
+ const longest=Math.max(0,...done.filter(s=>s.type==="fri").map(doneKm));
+ let h=`<div class="grid">
+  <div class="stat"><b>${km.toFixed(0)}</b><span>km run</span></div>
+  <div class="stat"><b>${done.length}/${sessions.length}</b><span>runs done</span></div>
+  <div class="stat"><b>${longest||"-"}</b><span>longest run (km)</span></div>
+  <div class="stat"><b>${tk?fmtPace(ts,tk).replace("/km",""):"-"}</b><span>avg pace (/km)</span></div></div>`;
+ const weeks=[...Array(10)].map((_,i)=>i+1);
+ const wkPlanned=weeks.map(w=>sessions.filter(s=>s.week===w).reduce((a,b)=>a+b.km,0));
+ const wkDone=weeks.map(w=>sessions.filter(s=>s.week===w).reduce((a,s)=>a+doneKm(s),0));
+ const max=Math.max(...wkPlanned);
+ h+=`<div class="card" style="margin-top:12px"><h3>Weekly km (orange = done)</h3><div class="bars">${weeks.map((w,i)=>`<div><span>${wkDone[i]?wkDone[i].toFixed(0):""}</span><i style="height:${wkPlanned[i]/max*100}%"><u style="height:${Math.min(100,wkDone[i]/wkPlanned[i]*100)}%"></u></i>${w}</div>`).join("")}</div></div>`;
+ const lr=F.map((f,i)=>f.km),lm=Math.max(...lr);
+ h+=`<div class="card"><h3>Friday long runs (purple = done)</h3><div class="bars long">${lr.map((k,i)=>{const s=sessions.find(x=>x.id===(i+1)+"F");const d=S.log[s.id]?doneKm(s):0;return `<div><span>${k}</span><i style="height:${k/lm*100}%"><u style="height:${Math.min(100,d/k*100)}%"></u></i>${i+1}</div>`}).join("")}</div></div>`;
+ h+=`<div class="card"><button class="btn sec" id="exp" style="margin-top:0">Copy my log as text</button><div class="why" id="expmsg">Your data lives in this phone's browser. Copy the log now and then as a backup.</div></div>`;
+ $("v-prog").innerHTML=h;
+ $("exp").onclick=()=>{
+  const t=sessions.filter(s=>S.log[s.id]).map(s=>{const l=S.log[s.id];return `${dstr(s.date)} · ${s.name} · ${l.km}km${l.sec?" in "+fmtTime(l.sec)+" ("+fmtPace(l.sec,l.km)+")":""}${l.note?" · "+l.note:""}`}).join("\n");
+  navigator.clipboard.writeText(t||"No runs logged yet").then(()=>$("expmsg").textContent="Copied.",()=>$("expmsg").textContent="Could not copy on this device.");
+ };
+}
+function header(){
+ const now=todayUTC(),d=Math.max(0,Math.round((RACE-now)/DAY));
+ $("days").textContent=d;
+ const done=sessions.filter(s=>S.log[s.id]).length;
+ $("topsub").textContent=done+" of "+sessions.length+" runs done";
+ $("topbar").style.width=(100*done/sessions.length)+"%";
+}
+function render(){header();renderToday();renderPlan();renderProg()}
+
+/* ---------- log sheet ---------- */
+function openLog(id){
+ const s=sessions.find(x=>x.id===id),l=S.log[id]||{};
+ $("sheetIn").innerHTML=`<h3>${s.name}</h3><div class="meta">${dstr(s.date)} · planned ${s.km} km</div>
+  <label>Distance (km)</label><input id="fKm" type="number" step="0.01" inputmode="decimal" value="${l.km||s.km}">
+  <label>Time (mm:ss or h:mm:ss)</label><input id="fTime" inputmode="numeric" placeholder="e.g. 38:30" value="${l.sec?fmtTime(l.sec):""}">
+  <div class="pacebox" id="fPace"></div>
+  <label>How did it feel?</label><input id="fNote" placeholder="optional" value="${(l.note||"").replace(/"/g,"&quot;")}">
+  <button class="btn" id="fSave">Save run</button>
+  ${S.log[id]?'<button class="btn sec" id="fDel">Mark as not done</button>':""}
+  <button class="btn sec" id="fCancel">Cancel</button>`;
+ const upd=()=>{const k=parseFloat($("fKm").value),t=parseTime($("fTime").value);$("fPace").textContent=k&&t?fmtPace(t,k):""};
+ $("fKm").oninput=upd;$("fTime").oninput=upd;upd();
+ $("fSave").onclick=()=>{S.log[id]={km:parseFloat($("fKm").value)||s.km,sec:parseTime($("fTime").value),note:$("fNote").value};save();close();render()};
+ if($("fDel"))$("fDel").onclick=()=>{delete S.log[id];save();close();render()};
+ $("fCancel").onclick=close;
+ $("sheet").classList.add("on");
+}
+const close=()=>$("sheet").classList.remove("on");
+$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")close()});
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+ const c=e.target.closest("[data-chk]");
+ if(c){const id=c.dataset.chk;if(S.log[id]){delete S.log[id]}else{S.log[id]={km:sessions.find(s=>s.id===id).km,sec:0,note:""}}save();render();e.stopPropagation();return}
+ const b=e.target.closest("[data-bchk]");
+ if(b){const w=b.dataset.bchk;S.bonus[w]=!S.bonus[w];save();render();return}
+ const lg=e.target.closest("[data-log]");
+ if(lg){openLog(lg.dataset.log);return}
+ const o=e.target.closest("[data-open]");
+ if(o){openLog(o.dataset.open);return}
+ const nv=e.target.closest("nav button");
+ if(nv){document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===nv));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+nv.dataset.v));window.scrollTo(0,0)}
+});
+save();render();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
