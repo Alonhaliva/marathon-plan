@@ -107,23 +107,26 @@ const T={
  tempo3:{n:"Tempo 3km",km:7.5,w:["Warm-up: 2km easy (no faster than 6:05)","3km at 5:10/km (5:00 to 5:20)","Cool down: 2.5km easy"],why:"One steady, sustainable hard block."},
  tempo211:{n:"Tempo 2-1-1",km:6,w:["Warm-up: 1km easy (no faster than 6:15)","2km at 5:25/km, then 120s walk","1km at 5:15/km, then 90s walk","1km at 5:15/km, then 90s walk","Cool down: 1km easy"],why:"Tempo in chunks so you can hit the pace cleanly."},
  mile:{n:"Race Pace Mile Reps",km:7.6,w:["Warm-up: 1km easy (no faster than 6:05)","1.6km at 5:50/km","400m very easy","1.6km at 5:50/km","400m very easy","1.6km at 5:50/km","Cool down: 1km easy"],why:"Last practice at goal pace. Should feel controlled."},
+ intervals6:{n:"Intervals 6km",km:6,w:["Warm-up: 1.5km easy (no faster than 6:05)","Repeat x4: 300m at 5:00/km, then 300m at 5:45/km, no stopping","Cool down: 2km easy"],why:"Short fast bursts. Matches the 6km interval session in your Runna plan."},
+ easy65:{n:"Easy Run 6.5km",km:6.5,w:["6.5km easy at 6:05 to 6:15/km"],why:"Easy. Runna also has a 6.5km easy run this week."},
+ tempo7:{n:"Tempo 7km",km:7,w:["Warm-up: 2km easy (no faster than 6:05)","3km at 5:10/km (5:00 to 5:20)","Cool down: 2km easy"],why:"One steady, sustainable hard block. Runna lists this week as Tempo 7km."},
  easy6:{n:"Easy Run 6km",km:6,w:["6km easy at 6:05 to 6:15/km"],why:"Lighter week. Truly easy, no watch-checking."},
  shake:{n:"Easy Run + Strides",km:4,w:["4km easy at 6:05 to 6:15/km","Finish with 4 x 20s relaxed strides, walk back between each"],why:"Stay loose. Nothing hard this week."}
 };
 const E="6:05 to 6:15";
 const F=[
- {n:"12km Easy Long Run",km:12,w:["12km easy ("+E+"/km)"],why:"Slow and relaxed. Long runs should feel too easy."},
- {n:"14km Easy Long Run",km:14,w:["14km easy ("+E+"/km)","Take water"],why:"Just time on your feet."},
- {n:"16km Easy Long Run",km:16,w:["16km easy ("+E+"/km)","Try a gel at around 10km to practice"],why:"Practice fueling now, not on race day."},
- {n:"13km Easy Long Run (lighter week)",km:13,w:["13km easy ("+E+"/km)"],why:"Step-back week. Your legs absorb the training."},
- {n:"19km Easy Long Run",km:19,w:["19km easy ("+E+"/km)","Gel every 40 minutes"],why:"Longest run in months. Keep it slow."},
- {n:"22km Long Run with Goal-Pace Finish",km:22,w:["18km easy ("+E+"/km)","4km at 5:50/km","Gel every 40 minutes"],why:"A first taste of marathon pace on tired legs."},
- {n:"26km Peak Long Run",km:26,w:["26km easy ("+E+"/km)","Gel every 40 minutes, water at every chance","Same shoes, kit and breakfast as race day"],why:"Your peak and your confidence run. The pace decision for race day comes from how this feels."},
+ {n:"12km Easy Long Run",km:12,w:["12km easy ("+E+"/km)"],why:"Slow and relaxed. Check Runna for this week's exact long run and use that if it differs."},
+ {n:"15km Easy Long Run",km:15,w:["15km easy ("+E+"/km)","Take water"],why:"Matches the 15km long run in your Runna plan."},
+ {n:"18km Easy Long Run",km:18,w:["18km easy ("+E+"/km)","Try a gel at around 10km to practice"],why:"Matches the 18km long run in your Runna plan. Practice fueling now, not on race day."},
+ {n:"21.1km Long Run (half marathon distance)",km:21.1,w:["21.1km easy ("+E+"/km)","Gel every 40 minutes"],why:"Matches Runna's 21.1km. Keep it slow, this is a big jump."},
+ {n:"16km Easy Long Run (lighter week)",km:16,w:["16km easy ("+E+"/km)"],why:"Step-back week. Your legs absorb the training."},
+ {n:"24km Long Run with Goal-Pace Finish",km:24,w:["20km easy ("+E+"/km)","4km at 5:50/km","Gel every 40 minutes"],why:"A first taste of marathon pace on tired legs."},
+ {n:"28km Peak Long Run",km:28,w:["28km easy ("+E+"/km)","Gel every 40 minutes, water at every chance","Same shoes, kit and breakfast as race day"],why:"Your peak and your confidence run. The pace decision for race day comes from how this feels."},
  {n:"20km Easy Long Run (taper)",km:20,w:["20km easy ("+E+"/km)"],why:"Taper starts. Absorb the peak."},
  {n:"14km Taper Long Run",km:14,w:["4km easy","6km at 5:50/km","4km easy"],why:"Sharpen up. Last real effort before the race."},
  {n:"Race week: 3km shakeout",km:3,w:["3km very easy","Rest Saturday and Sunday, race Monday"],why:"Short and easy. Lay out your kit tonight."}
 ];
-const TUE=["done","tempo21","rolling","easy6","r1k","tempo3","tempo21","tempo211","mile","shake"];
+const TUE=["done","intervals6","easy65","tempo7","easy6","r1k","tempo21","tempo211","mile","shake"];
 const BASE=Date.UTC(2026,11,29); // Tue 29 Dec 2026 = week 1
 const RACE=Date.UTC(2027,2,8);
 const DAY=864e5;
@@ -135,7 +138,7 @@ for(let w=0;w<10;w++){
  const f=F[w];
  sessions.push({id:(w+1)+"F",week:w+1,type:"fri",date:BASE+(w*7+3)*DAY,name:f.n,km:f.km,steps:f.w,why:f.why});
 }
-const LIGHT=[4,8,9,10];
+const LIGHT=[5,8,9,10];
 
 /* ---------- state ---------- */
 const KEY="marathon_app_v1";
@@ -194,7 +197,7 @@ function renderPlan(){
   const ws=sessions.filter(s=>s.week===w),km=ws.reduce((a,b)=>a+b.km,0);
   h+=`<details class="wk" ${w===cw?"open":""}><summary><span>Week ${w}${w===10?" · Race week":w>=8?" · Taper":""}${LIGHT.includes(w)&&w<8?" · Lighter":""}<br><small>${dstr(ws[0].date)}</small></span><small>${km.toFixed(0)} km</small></summary>
   <div class="wkbody">${ws.map(runRow).join("")}
-  ${w===10?`<div class="run"><div class="chk" style="border-color:#c0392b"></div><div class="b"><span class="tag race">Race</span><span class="date">${dstr(RACE)}</span><div class="t">MARATHON 42.2 km</div><div class="meta">Start easy, then settle in. Goal pace is decided after your 26km run.</div></div></div>`:""}
+  ${w===10?`<div class="run"><div class="chk" style="border-color:#c0392b"></div><div class="b"><span class="tag race">Race</span><span class="date">${dstr(RACE)}</span><div class="t">MARATHON 42.2 km</div><div class="meta">Start easy, then settle in. Goal pace is decided after your 28km run.</div></div></div>`:""}
   </div></details>`;
  }
  $("v-plan").innerHTML=h;
